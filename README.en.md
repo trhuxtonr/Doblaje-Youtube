@@ -4,6 +4,8 @@
 
 A Brave and Chrome extension for macOS that **reads YouTube subtitles aloud, in Spanish or English,** using the system voices. It lowers the original audio and can switch between a male and a female voice depending on who is speaking.
 
+<p align="center"><img src="capturas/panel-en.png" width="318" alt="Extension settings panel"></p>
+
 ## Features
 
 - **Dubs videos in other languages:** if there are no subtitles in your chosen language, it uses YouTube's automatic translation.

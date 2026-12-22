@@ -4,6 +4,8 @@
 
 Extensión para Brave y Chrome en macOS que **lee en voz alta los subtítulos de YouTube, en español o en inglés,** con las voces del sistema. Baja el audio original y puede cambiar sola entre una voz de hombre y una de mujer según quién hable.
 
+<p align="center"><img src="capturas/panel-es.png" width="318" alt="Panel de ajustes de la extensión"></p>
+
 ## Qué hace
 
 - **Dobla vídeos en otros idiomas:** si no hay subtítulos en el idioma elegido, usa la traducción automática de YouTube.
