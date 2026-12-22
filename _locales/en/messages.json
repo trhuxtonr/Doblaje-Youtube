@@ -1,0 +1,110 @@
+{
+  "nombre": {
+    "message": "Dubbing for YouTube"
+  },
+  "descripcion": {
+    "message": "Reads YouTube subtitles aloud, in Spanish or English, using the macOS voices."
+  },
+  "desactivado": {
+    "message": "Off"
+  },
+  "activo": {
+    "message": "On"
+  },
+  "iniciando": {
+    "message": "Starting…"
+  },
+  "buscando": {
+    "message": "Looking for subtitles…"
+  },
+  "abreVideo": {
+    "message": "Open a video"
+  },
+  "subsVacios": {
+    "message": "The subtitles are empty"
+  },
+  "sinEntregar": {
+    "message": "YouTube did not deliver the subtitles. Turn on CC or reload the page"
+  },
+  "sinSubs": {
+    "message": "This video has no subtitles"
+  },
+  "hazClic": {
+    "message": "Click the page to allow the voice"
+  },
+  "errorVoz": {
+    "message": "Voice error"
+  },
+  "noOigo": {
+    "message": "On · cannot hear the video"
+  },
+  "vozdehombre": {
+    "message": "On · male voice"
+  },
+  "vozdemujer": {
+    "message": "On · female voice"
+  },
+  "doblaje": {
+    "message": "Dubbing"
+  },
+  "activar": {
+    "message": "Turn on"
+  },
+  "desactivar": {
+    "message": "Turn off"
+  },
+  "recarga": {
+    "message": "Open YouTube (or reload the tab)"
+  },
+  "doblarA": {
+    "message": "Dub into"
+  },
+  "quien": {
+    "message": "Who is speaking"
+  },
+  "mujer": {
+    "message": "Woman"
+  },
+  "hombre": {
+    "message": "Man"
+  },
+  "auto": {
+    "message": "Auto"
+  },
+  "vozMujer": {
+    "message": "Female voice"
+  },
+  "vozHombre": {
+    "message": "Male voice"
+  },
+  "probar": {
+    "message": "Test voice"
+  },
+  "velocidad": {
+    "message": "Normal speed"
+  },
+  "maxima": {
+    "message": "Maximum speed if it does not fit"
+  },
+  "original": {
+    "message": "Original audio volume"
+  },
+  "volumenVoz": {
+    "message": "Voice volume"
+  },
+  "ocultar": {
+    "message": "Hide subtitles while dubbing"
+  },
+  "siempre_es": {
+    "message": "Subtitles always in Spanish"
+  },
+  "siempre_en": {
+    "message": "Subtitles always in English"
+  },
+  "sinVoz": {
+    "message": "None installed"
+  },
+  "mejorada": {
+    "message": "enhanced"
+  }
+}

@@ -1,0 +1,4 @@
+.dyt-boton { display: inline-flex !important; align-items: center; justify-content: center; vertical-align: top; }
+.dyt-boton span { font: 700 12px/1 -apple-system, sans-serif; color: #fff; border: 2px solid #fff; border-radius: 5px; padding: 3px 4px; opacity: .8; }
+.dyt-boton[aria-pressed="true"] span { background: #ffd23f; border-color: #ffd23f; color: #111; opacity: 1; }
+.dyt-ocultar .ytp-caption-window-container { display: none !important; }

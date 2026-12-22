@@ -1,0 +1,110 @@
+{
+  "nombre": {
+    "message": "Doblaje para YouTube"
+  },
+  "descripcion": {
+    "message": "Lee en voz alta los subtítulos de YouTube, en español o en inglés, con las voces de macOS."
+  },
+  "desactivado": {
+    "message": "Desactivado"
+  },
+  "activo": {
+    "message": "Activo"
+  },
+  "iniciando": {
+    "message": "Iniciando…"
+  },
+  "buscando": {
+    "message": "Buscando subtítulos…"
+  },
+  "abreVideo": {
+    "message": "Abre un vídeo"
+  },
+  "subsVacios": {
+    "message": "Los subtítulos están vacíos"
+  },
+  "sinEntregar": {
+    "message": "YouTube no ha entregado los subtítulos. Activa CC o recarga la página"
+  },
+  "sinSubs": {
+    "message": "Este vídeo no tiene subtítulos"
+  },
+  "hazClic": {
+    "message": "Haz clic en la página para permitir la voz"
+  },
+  "errorVoz": {
+    "message": "Error de voz"
+  },
+  "noOigo": {
+    "message": "Activo · no puedo oír el vídeo"
+  },
+  "vozdehombre": {
+    "message": "Activo · voz de hombre"
+  },
+  "vozdemujer": {
+    "message": "Activo · voz de mujer"
+  },
+  "doblaje": {
+    "message": "Doblaje"
+  },
+  "activar": {
+    "message": "Activar"
+  },
+  "desactivar": {
+    "message": "Desactivar"
+  },
+  "recarga": {
+    "message": "Abre YouTube (o recarga la pestaña)"
+  },
+  "doblarA": {
+    "message": "Doblar al"
+  },
+  "quien": {
+    "message": "Quién habla"
+  },
+  "mujer": {
+    "message": "Mujer"
+  },
+  "hombre": {
+    "message": "Hombre"
+  },
+  "auto": {
+    "message": "Auto"
+  },
+  "vozMujer": {
+    "message": "Voz de mujer"
+  },
+  "vozHombre": {
+    "message": "Voz de hombre"
+  },
+  "probar": {
+    "message": "Probar voz"
+  },
+  "velocidad": {
+    "message": "Velocidad normal"
+  },
+  "maxima": {
+    "message": "Velocidad máxima si no cabe"
+  },
+  "original": {
+    "message": "Volumen del audio original"
+  },
+  "volumenVoz": {
+    "message": "Volumen de la voz"
+  },
+  "ocultar": {
+    "message": "Ocultar los subtítulos al doblar"
+  },
+  "siempre_es": {
+    "message": "Subtítulos siempre en español"
+  },
+  "siempre_en": {
+    "message": "Subtítulos siempre en inglés"
+  },
+  "sinVoz": {
+    "message": "No hay ninguna instalada"
+  },
+  "mejorada": {
+    "message": "mejorada"
+  }
+}
