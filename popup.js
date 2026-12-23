@@ -32,7 +32,7 @@
     r.value = aj[k]; pintar();
     r.oninput = () => { pintar(); guardar(k, Number(r.value)); };
   }
-  for (const k of ['ocultar', 'siempreEs']) {
+  for (const k of ['ralentizar', 'ocultar', 'siempreEs']) {
     $(k).checked = aj[k];
     $(k).onchange = () => guardar(k, $(k).checked);
   }

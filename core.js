@@ -5,7 +5,8 @@ const DoblajeCore = (() => {
   const POR_DEFECTO = {
     idioma: i18n && !/^(es|gl|ca|eu)/i.test(i18n.getUILanguage()) ? 'en' : 'es', // idioma al que se dobla
     genero: 'mujer', voz: '', vozHombre: '', vozEn: '', vozHombreEn: '',
-    velocidad: 1.1, maxima: 1.8, original: 15, volumenVoz: 100, ocultar: false, siempreEs: false };
+    velocidad: 1.1, maxima: 1.8, original: 15, volumenVoz: 100, ocultar: false, siempreEs: false,
+    ralentizar: false, ritmos: {} }; // ritmos: lo rápido que habla cada voz, aprendido con el uso
 
   const limpiar = (t) => t
     .replace(/[\u200b\ufeff]/g, '')
@@ -71,7 +72,23 @@ const DoblajeCore = (() => {
     return lista.length;
   }
 
-  // cps = caracteres por segundo de la voz a velocidad 1
+  // Ritmo = caracteres por segundo de la voz a velocidad 1
+  const RITMO = 15;
+  const claveRitmo = (voz) => (voz ? voz.voiceURI + '|' + voz.name : '');
+  const limitarRitmo = (r) => Math.min(30, Math.max(8, r));
+  const ritmoDe = (ritmos, voz) => {
+    const r = ritmos && ritmos[claveRitmo(voz)];
+    return Number.isFinite(r) ? limitarRitmo(r) : RITMO;
+  };
+
+  // Si ni a la velocidad máxima cabe la frase, cuánto frenar el vídeo (1 = nada)
+  const FRENO_MINIMO = 0.8;
+  function frenoPara(texto, hueco, cps, maxima) {
+    if (hueco <= 0.2) return FRENO_MINIMO;
+    const sobra = texto.length / cps / maxima / hueco;
+    return sobra <= 1.03 ? 1 : Math.max(FRENO_MINIMO, 1 / sobra);
+  }
+
   function velocidadPara(texto, hueco, cps, base, maxima) {
     const necesaria = hueco > 0.2 ? texto.length / cps / hueco : Infinity;
     return Math.max(base, Math.min(Math.max(base, maxima), necesaria));
@@ -158,6 +175,6 @@ const DoblajeCore = (() => {
     return (agotado || tonos.length >= 11) && suelo > 142 ? g : null;
   }
 
-  return { texto, esIdioma, claveVoz, tono, generoDe, cambiaDeVoz, POR_DEFECTO, frases, indiceEn, velocidadPara, etiquetarVoces, elegirVoz };
+  return { claveRitmo, limitarRitmo, ritmoDe, frenoPara, texto, esIdioma, claveVoz, tono, generoDe, cambiaDeVoz, POR_DEFECTO, frases, indiceEn, velocidadPara, etiquetarVoces, elegirVoz };
 })();
 if (typeof module !== 'undefined') module.exports = DoblajeCore;

@@ -106,5 +106,8 @@
   },
   "mejorada": {
     "message": "mejorada"
+  },
+  "ralentizar": {
+    "message": "Ralentizar un poco el vídeo si no cabe"
   }
 }

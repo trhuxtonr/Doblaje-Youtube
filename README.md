@@ -12,6 +12,8 @@ Extensión para Brave y Chrome en macOS que **lee en voz alta los subtítulos de
 - **Modo Auto:** mide el tono de la voz original y elige voz de hombre o de mujer en cada frase.
 - **Baja el audio original** mientras dobla y lo restaura al terminar.
 - **Se ajusta al vídeo:** acelera la voz si una frase no cabe, y respeta pausas, saltos y anuncios.
+- **Aprende el ritmo de cada voz** y lo recuerda, para calcular mejor desde la primera frase.
+- **Ralentizar un poco el vídeo** (opcional): si una frase no cabe ni a la velocidad máxima, frena el vídeo hasta 0,8×.
 - **Subtítulos siempre en tu idioma** (opcional), aunque no uses el doblaje.
 - **Menú en español e inglés**, según el idioma del navegador.
 
@@ -40,6 +42,7 @@ Pulsa el botón **ES** (o **EN**) de los controles del vídeo. Se pone amarillo 
 | Velocidad normal | Ritmo habitual de la voz |
 | Velocidad máxima si no cabe | Tope al que puede acelerar en las frases largas |
 | Volumen del audio original | Cuánto se oye el vídeo mientras se dobla |
+| Ralentizar un poco el vídeo si no cabe | Frena el vídeo, como mucho a 0,8×, en las frases que no caben |
 | Ocultar los subtítulos al doblar | Quita los subtítulos de la pantalla con el doblaje activo |
 | Subtítulos siempre en español / inglés | Traduce los subtítulos de cada vídeo si CC está encendido |
 

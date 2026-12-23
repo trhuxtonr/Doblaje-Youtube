@@ -4,7 +4,8 @@
   let activo = false, estado = T('desactivado');
   let lista = [], indice = 0, listaDe = '';
   let video = null, enCurso = null;
-  let cps = { hombre: 15, mujer: 15 };
+  let velPuesta = null, velBase = 1;                          // freno del vídeo
+  let intento = -1, avisaInicio = true;                       // voces colgadas
   let volBase = null, volPuesto = null;
   let videoPedido = '', pedidoEn = 0, traducido = '';
   const cache = new Map();
@@ -77,19 +78,22 @@
   // ---------- voz ----------
   function callar() {
     enCurso = null;
+    soltarFreno();
     S.cancel();
   }
 
   function hablar(f, siguiente, genero) {
     const limite = siguiente ? siguiente.ini : f.fin + 1.5;
-    const hueco = (limite - video.currentTime) / (video.playbackRate || 1);
+    const hueco = (limite - video.currentTime) / (velPuesta === null ? video.playbackRate || 1 : velBase);
     const u = new SpeechSynthesisUtterance(f.texto);
     const voz = C.elegirVoz(S.getVoices(), { ...aj, genero });
     if (voz) u.voice = voz;
     u.lang = voz ? voz.lang : aj.idioma === 'en' ? 'en-US' : 'es-ES';
-    u.rate = C.velocidadPara(f.texto, hueco, cps[genero], aj.velocidad, aj.maxima);
+    const ritmo = C.ritmoDe(aj.ritmos, voz);
+    u.rate = C.velocidadPara(f.texto, hueco, ritmo, aj.velocidad, aj.maxima);
+    if (aj.ralentizar) frenar(C.frenoPara(f.texto, hueco, ritmo, u.rate));
     u.volume = aj.volumenVoz / 100;
-    const yo = { u, pedida: performance.now(), empezo: 0 };
+    const yo = { u, pedida: performance.now(), empezo: 0, previsto: f.texto.length / ritmo / u.rate };
     enCurso = yo;
     u.onstart = () => { yo.empezo = performance.now(); };
     u.onend = () => {
@@ -97,17 +101,54 @@
       const s = (performance.now() - yo.empezo) / 1000;
       // Aprende lo rápido que habla la voz elegida
       if (yo.empezo && s > 0.8 && f.texto.length > 20) {
-        cps[genero] = Math.min(30, Math.max(8, cps[genero] * 0.7 + (f.texto.length / s / u.rate) * 0.3));
+        aprenderRitmo(voz, ritmo * 0.7 + (f.texto.length / s / u.rate) * 0.3);
       }
-      enCurso = null;
+      if (!yo.empezo) avisaInicio = false; // esta voz no avisa al empezar: no se puede vigilar
+      enCurso = null; // el freno lo suelta tic() si la frase siguiente aún no toca
     };
     u.onerror = (e) => {
       if (enCurso !== yo) return;
       enCurso = null;
+      soltarFreno();
       if (e.error === 'not-allowed') ponerEstado(T('hazClic'));
       else if (e.error !== 'canceled' && e.error !== 'interrupted') ponerEstado(T('errorVoz') + ': ' + e.error);
     };
     S.speak(u);
+  }
+
+  // Se guarda para que el próximo vídeo empiece ya con el ritmo bueno
+  function aprenderRitmo(voz, r) {
+    const k = C.claveRitmo(voz), nuevo = Math.round(C.limitarRitmo(r) * 10) / 10;
+    if (!k || aj.ritmos[k] === nuevo) return;
+    guardarRitmos({ ...aj.ritmos, [k]: nuevo });
+  }
+
+  // Una voz puede quedarse colgada: se corta y se reintenta la frase una sola vez
+  function vigilarVoz() {
+    const ahora = performance.now();
+    if (!enCurso.empezo) {
+      if (!avisaInicio || ahora - enCurso.pedida < 4000) return;
+      callar();
+      if (intento !== indice) { intento = indice; indice--; }
+    } else if (ahora - enCurso.empezo > (enCurso.previsto * 2.5 + 5) * 1000) callar();
+  }
+
+  // ---------- velocidad del vídeo ----------
+  function frenar(factor) {
+    if (velPuesta === null) velBase = video.playbackRate || 1;
+    const v = Math.round(velBase * factor * 100) / 100;
+    if (v >= velBase) { soltarFreno(); return; }
+    velPuesta = v;
+    video.playbackRate = v;
+  }
+  function soltarFreno() {
+    if (velPuesta === null) return;
+    velPuesta = null;
+    if (video) video.playbackRate = velBase;
+  }
+  function alCambiarVelocidad() {
+    // La has cambiado tú mientras estaba frenado: manda la tuya
+    if (velPuesta !== null && Math.abs(video.playbackRate - velPuesta) > 0.005) velPuesta = null;
   }
 
   // ---------- volumen original ----------
@@ -135,13 +176,13 @@
     tonos = [];
     indice = C.indiceEn(lista, video.currentTime);
   };
-  const EVENTOS = { pause: recolocar, seeking: recolocar, volumechange: alCambiarVolumen };
+  const EVENTOS = { pause: recolocar, seeking: recolocar, volumechange: alCambiarVolumen, ratechange: alCambiarVelocidad };
   function engancharVideo() {
     const v = document.querySelector('#movie_player video');
     if (v === video) return;
     if (video) for (const e in EVENTOS) video.removeEventListener(e, EVENTOS[e]);
     video = v;
-    volBase = volPuesto = null;
+    volBase = volPuesto = velPuesta = null;
     if (video) for (const e in EVENTOS) video.addEventListener(e, EVENTOS[e]);
   }
 
@@ -157,7 +198,7 @@
     if (id === videoPedido) return;
     if (id && hayAnuncio()) { callar(); return; } // las pistas llegan con el vídeo, no con el anuncio
     callar();
-    videoPedido = id; lista = []; listaDe = ''; indice = 0;
+    videoPedido = id; lista = []; listaDe = ''; indice = 0; intento = -1;
     if (!id) { ponerEstado(T('abreVideo')); return; }
     traducido = id;
     pedir('cargar', { video: id, idioma: aj.idioma });
@@ -189,12 +230,13 @@
     if (video.paused || video.seeking || hayAnuncio()) { if (enCurso) callar(); return; }
     // Por si el navegador no avisa de que la voz ha terminado
     if (enCurso && !S.speaking && !S.pending && performance.now() - enCurso.pedida > 1500) enCurso = null;
+    if (enCurso) vigilarVoz();
     if (enCurso || listaDe !== idVideo()) return;
     const t = video.currentTime;
     // Si va muy retrasado, salta a lo que se está diciendo ahora
     while (indice < lista.length - 1 && t - lista[indice].fin > 4) indice++;
     const f = lista[indice];
-    if (!f || t < f.ini - 0.1) return;
+    if (!f || t < f.ini - 0.1) { soltarFreno(); return; }
     const genero = generoPara(f, t);
     if (!genero) return;
     indice++;
@@ -248,6 +290,7 @@
       ponerEstado(T('sinSubs'));
     }
   });
+  const guardarRitmos = (ritmos) => { aj.ritmos = ritmos; chrome.storage.local.set({ ritmos }); };
   chrome.runtime.onMessage.addListener((m, _q, responder) => {
     if (m.tipo === 'alternar') activar(!activo);
     responder({ activo, estado });
@@ -256,9 +299,8 @@
   chrome.storage.onChanged.addListener((cambios) => {
     for (const k in cambios) if (k in aj) aj[k] = cambios[k].newValue ?? C.POR_DEFECTO[k];
     if (cambios.siempreEs) traducido = '';
-    if (cambios.idioma) { traducido = videoPedido = ''; cps = { hombre: 15, mujer: 15 }; pintarBoton(); }
-    if (cambios.voz || cambios.vozEn) cps.mujer = 15;
-    if (cambios.vozHombre || cambios.vozHombreEn) cps.hombre = 15;
+    if (cambios.idioma) { traducido = videoPedido = ''; pintarBoton(); }
+    if (cambios.ralentizar && !aj.ralentizar) soltarFreno();
     if (cambios.genero) { soltarOido(); if (activo && listaDe) ponerEstado(T('activo')); }
     document.documentElement.classList.toggle('dyt-ocultar', activo && aj.ocultar);
   });

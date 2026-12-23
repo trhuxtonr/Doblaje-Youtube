@@ -12,6 +12,8 @@ A Brave and Chrome extension for macOS that **reads YouTube subtitles aloud, in 
 - **Auto mode:** measures the pitch of the original voice and picks a male or female voice for each sentence.
 - **Lowers the original audio** while dubbing and restores it afterwards.
 - **Follows the video:** speeds up when a sentence does not fit, and respects pauses, seeking and ads.
+- **Learns the pace of each voice** and remembers it, for better timing from the first sentence.
+- **Slow the video a little** (optional): if a sentence does not fit even at maximum speed, it slows the video down to 0.8×.
 - **Subtitles always in your language** (optional), even without dubbing.
 - **Menu in Spanish and English**, following the browser language.
 
@@ -40,6 +42,7 @@ Click the **EN** (or **ES**) button in the video controls. It turns yellow while
 | Normal speed | Usual pace of the voice |
 | Maximum speed if it does not fit | How fast it can go in long sentences |
 | Original audio volume | How loud the video is while dubbing |
+| Slow the video a little if it does not fit | Slows the video, down to 0.8× at most, for sentences that do not fit |
 | Hide subtitles while dubbing | Removes on-screen subtitles while dubbing is on |
 | Subtitles always in English / Spanish | Translates the subtitles of each video if CC is on |
 

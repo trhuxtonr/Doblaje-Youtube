@@ -106,5 +106,8 @@
   },
   "mejorada": {
     "message": "enhanced"
+  },
+  "ralentizar": {
+    "message": "Slow the video a little if it does not fit"
   }
 }

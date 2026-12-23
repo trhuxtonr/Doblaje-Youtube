@@ -4,7 +4,7 @@
 body{width:290px;margin:0;padding:10px 14px;font:13px/1.4 -apple-system,sans-serif}
 h1{font-size:15px;margin:0 0 2px}
 #estado{margin:0 0 6px;opacity:.75}
-label{display:block;margin:8px 0 2px}
+label{display:block;margin:6px 0 1px}
 label output{float:right;font-variant-numeric:tabular-nums}
 select,input[type=range],button{width:100%;box-sizing:border-box}
 button{padding:5px;font:inherit;margin-top:5px}
@@ -30,6 +30,7 @@ fieldset input:focus-visible+span{outline:2px solid #4c8dff;outline-offset:2px}
 <label for="maxima"><span data-t="maxima"></span> <output></output></label><input type="range" id="maxima" min="1" max="2.5" step="0.05">
 <label for="original"><span data-t="original"></span> <output></output></label><input type="range" id="original" min="0" max="100" step="5">
 <label for="volumenVoz"><span data-t="volumenVoz"></span> <output></output></label><input type="range" id="volumenVoz" min="10" max="100" step="5">
+<label class="casilla"><input type="checkbox" id="ralentizar"> <span data-t="ralentizar"></span></label>
 <label class="casilla"><input type="checkbox" id="ocultar"> <span data-t="ocultar"></span></label>
 <label class="casilla"><input type="checkbox" id="siempreEs"> <span id="textoSiempre"></span></label>
 <script src="core.js"></script><script src="popup.js"></script></html>
